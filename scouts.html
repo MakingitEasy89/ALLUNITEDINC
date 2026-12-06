@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060d">
+<title>All United Scout Quick List</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="">All United</a><span style="color:#fff;font-weight:600">Scout list</span></div></header>
+<main><section class="page"><div class="wrap">
+<h2>Scout quick list</h2>
+<p>High school players from All United. Tap a film link to watch. For any player, contact the coach.</p>
+<div class="cards"><div class="card"><h3>Coach contact</h3><div id="coach"></div></div></div>
+<label for="q">Search name, position or school</label><input id="q" type="search">
+<div class="chips" id="years" role="group" aria-label="Class year"></div>
+<p class="mute" id="count" role="status"></p>
+<div id="list"></div>
+<p class="note">Players' phone numbers, addresses and birth dates are never listed. Social links appear only when the organization and family approved them.</p>
+</div></section></main>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+const all=SITE.profiles.filter(p=>p.consent&&p.classYear);
+const pool=all.filter(p=>!/PLACEHOLDER/.test(p.name)).length?all.filter(p=>!/PLACEHOLDER/.test(p.name)):all;
+document.getElementById('coach').append(...SITE.org.contacts.map(contactLine));
+let yr='all';const q=document.getElementById('q'),list=document.getElementById('list'),years=document.getElementById('years');
+const ys=['all',...[...new Set(pool.map(p=>p.classYear))].sort()];
+function draw(){
+  years.replaceChildren(...ys.map(y=>h('button',{class:'chip',type:'button','aria-pressed':String(yr===y),onclick:()=>{yr=y;draw()}},y==='all'?'All classes':'Class of '+y)));
+  const t=q.value.toLowerCase();
+  const r=pool.filter(p=>(yr==='all'||p.classYear===yr)&&(p.name+' '+p.positions+' '+p.school+' '+p.sport).toLowerCase().includes(t));
+  document.getElementById('count').textContent=pool.length?r.length+' player'+(r.length===1?'':'s'):'Profiles are added once a player\'s family gives permission. Check back soon, or call the coach above.';
+  list.replaceChildren(...r.map(p=>{
+    const summary=p.name+', Class of '+p.classYear+', '+p.positions+', '+p.school+(p.hudl?' | Hudl: '+p.hudl:'');
+    const note=h('span',{role:'status',class:'mute'});
+    return h('div',{class:'card prof',style:'margin-bottom:12px'},h('h3',{},p.name),
+      h('p',{},h('span',{class:'tag blue'},'Class of '+p.classYear),h('span',{class:'tag'},p.sport)),
+      h('p',{},[p.positions,p.school].filter(Boolean).join(' · ')),h('p',{class:'mute'},[p.height,p.weight,p.gpa&&'GPA '+p.gpa].filter(Boolean).join(' · ')),
+      h('p',{class:'links'},[['Hudl',p.hudl],['MaxPreps',p.maxpreps],['Film',p.film]].filter(([,u])=>okUrl(u)).map(([n,u])=>h('a',{class:'btn alt',href:u,target:'_blank',rel:'noopener'},n)),
+        p.socialApproved?Object.entries(p.social||{}).filter(([,u])=>okUrl(u)).map(([n,u])=>h('a',{href:u,target:'_blank',rel:'noopener'},n)):null),
+      h('p',{},h('button',{class:'chip',type:'button',onclick:async()=>{try{await navigator.clipboard.writeText(summary);note.textContent=' Copied'}catch{note.textContent=' Copy not available'}}},'Copy for my notes'),note));
+  }));
+}
+q.addEventListener('input',draw);draw();
+</script></body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#05060d">
+<title>All United 7v7 Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+fieldset{border:0;border-top:6px solid var(--orange);border-radius:6px;background:#fff;padding:16px;margin:18px 0;min-width:0}
+legend{float:left;width:100%;font-weight:600;font-size:1.2rem;margin-bottom:8px}legend+*{clear:both}
+fieldset p{margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}.full{grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.player+.player{margin-top:20px;border-top:2px solid var(--silver);padding-top:16px}
+.check{display:flex;gap:10px;font-weight:400}.check input{width:20px;height:20px;min-height:0;flex:none;margin-top:3px}
+.link{background:none;border:0;color:var(--blue);font:600 1rem Barlow,sans-serif;text-decoration:underline;cursor:pointer;padding:8px 0}
+.hp{position:absolute;left:-9999px}
+.err{color:#b3261e;font-weight:600}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html#forms"><img src="logo.png" alt="">All United Inc.</a></div></header>
+<main><section class="page"><div class="wrap">
+<h2>7v7 player registration</h2>
+<p><strong>For players who made the team.</strong> Attend tryouts first, then register.</p>
+<p id="preview" class="note" hidden><strong>Preview only.</strong> This form is not connected yet, so nothing is sent or saved. Use made-up details.</p>
+<div class="card"><h3>$250 per player</h3><p>Includes uniforms, bag and sweatsuit. Non-refundable. The Zorts ID fee (about $15) is separate.</p></div>
+<form id="reg" autocomplete="off">
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<fieldset><legend>1. Parent or guardian</legend><div class="grid">
+<div class=full><label>Full name *<input name="parent" type="text" required ></label></div><div><label>Phone number *<input name="phone" type="tel" required ></label></div><div><label>Email *<input name="email" type="email" required ></label></div>
+<div class=full><label>Home address *<input name="address" type="text" required ></label></div><div><label>City *<input name="city" type="text" required ></label></div><div><label>State and ZIP code *<input name="zip" type="text" required ></label></div>
+<div><label>Emergency contact name *<input name="emName" type="text" required ></label></div><div><label>Emergency phone *<input name="emPhone" type="tel" required ></label></div>
+</div></fieldset>
+<fieldset><legend>2. Players</legend>
+<div id="players"><div class="player"><h3>Player 1</h3><div class="grid">
+<div><label>First name *<input name="first" type="text" required ></label></div><div><label>Last name *<input name="last" type="text" required ></label></div><div><label>Date of birth *<input name="dob" type="date" required ></label></div><div><label>Age group *<select name="ageGroup" required><option value="">Select</option><option>11U/12U</option><option>13U/14U</option><option>High school</option></select></label></div>
+<div><label>School *<input name="school" type="text" required ></label></div><div><label>Jersey size *<select name="jersey" required><option value="">Select</option><option>Youth S</option><option>Youth M</option><option>Youth L</option><option>Youth XL</option><option>Adult S</option><option>Adult M</option><option>Adult L</option><option>Adult XL</option><option>Adult XXL</option></select></label></div><div><label>Shorts size *<select name="shorts" required><option value="">Select</option><option>Youth S</option><option>Youth M</option><option>Youth L</option><option>Youth XL</option><option>Adult S</option><option>Adult M</option><option>Adult L</option><option>Adult XL</option><option>Adult XXL</option></select></label></div><div><label>Sweatsuit size *<select name="sweatsuit" required><option value="">Select</option><option>Youth S</option><option>Youth M</option><option>Youth L</option><option>Youth XL</option><option>Adult S</option><option>Adult M</option><option>Adult L</option><option>Adult XL</option><option>Adult XXL</option></select></label></div>
+<div class="full"><label>Medical conditions or accommodation needs<textarea name="medical" rows="2" placeholder="None, or describe"></textarea></label></div>
+<div class="full"><label>Allergies<textarea name="allergies" rows="2" placeholder="None, or list"></textarea></label></div>
+<div class="full"><label>Birth certificate (PDF, up to 4 MB) *<input class="birth" name="birth" type="file" accept="application/pdf,.pdf" required></label><p class="mute filemsg" aria-live="polite"></p></div>
+</div><button type="button" class="link remove" hidden>Remove this player</button></div></div>
+<button type="button" class="btn alt" id="add">Add another player ($250)</button>
+</fieldset>
+<fieldset><legend>3. Waiver and commitment</legend>
+<p><strong>Draft, subject to All United approval.</strong></p>
+<p>I agree that the registrant(s) and I will abide by the rules of All United Inc. and all personnel involved. Recognizing the possibility of physical injury associated with 7-on-7 football, and in consideration of acceptance of registration, I hereby release, discharge, and/or otherwise indemnify All United Inc. and all personnel involved, its affiliated organizations, sponsors, their employees and associated personnel, including the owners of facilities utilized in this program and/or transportation in connection with participation, to the extent permitted by applicable law.</p>
+<p>I give consent for emergency medical care prescribed by a duly licensed doctor or dentist when necessary to preserve the life, limb, or well-being of the above-named registrant(s).</p>
+<label class="check"><input type="checkbox" name="a1" required><span>All players listed have made the All United 7v7 team.</span></label>
+<label class="check"><input type="checkbox" name="a2" required><span>I agree to the waiver and medical consent for all players listed.</span></label>
+<label class="check"><input type="checkbox" name="a3" required><span>I understand the $250 fee per player is non-refundable.</span></label>
+<label class="check"><input type="checkbox" name="a4" required><span>We commit to attending practices, getting absences approved ahead of time and providing transportation. Three straight unapproved misses removes a player.</span></label>
+<div class="grid"><div><label>Parent or guardian signature (type full name) *<input name="sig" type="text" required ></label></div><div><label>Date *<input name="signed" type="date" required ></label></div></div>
+</fieldset>
+<fieldset><legend>4. Submit and pay</legend>
+<p class="big" style="font-size:2rem">Total: <span id="total">$250.00</span></p>
+<p class="mute">Submitting saves your registration. Then you will pay the total online.</p>
+<button class="btn" type="submit" id="go">Submit registration</button>
+<p id="msg" role="status" class="err"></p>
+</fieldset>
+</form>
+<div id="done" hidden class="card"><h3>Registration received</h3><p>Reference: <strong id="ref"></strong></p><p id="owe"></p><p><span id="payslot"></span></p><p class="mute">Questions? Cody Ardoin <a href="tel:+13373561895">337-356-1895</a> or Kendall Ardoin <a href="tel:+13378314962">337-831-4962</a>.</p></div>
+<p style="margin-top:14px"><a href="index.html#forms">Back to forms and rules</a></p>
+</div></section></main>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+const EP=SITE.links.registerEndpoint, MAX=4*1024*1024;
+const players=document.getElementById('players'), blank=players.firstElementChild.cloneNode(true), form=document.getElementById('reg');
+if(!okUrl(EP)){document.getElementById('preview').hidden=false;document.getElementById('go').textContent='Submit (preview only)'}
+function number(){const all=[...players.children];all.forEach((p,i)=>{p.querySelector('h3').textContent='Player '+(i+1);p.querySelector('.remove').hidden=all.length===1});document.getElementById('total').textContent='$'+(all.length*250).toFixed(2)}
+document.getElementById('add').onclick=()=>{players.append(blank.cloneNode(true));number()};
+players.onclick=e=>{if(e.target.matches('.remove')){e.target.closest('.player').remove();number()}};
+players.onchange=e=>{if(!e.target.matches('.birth'))return;const f=e.target.files[0],m=e.target.closest('div').querySelector('.filemsg');
+  if(!f){m.textContent='';return}
+  if(!/\.pdf$/i.test(f.name)||f.size>MAX){e.target.value='';m.textContent='Please choose a PDF under 4 MB.';m.className='err filemsg'}else{m.className='mute filemsg';m.textContent=f.name}};
+const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();const msg=document.getElementById('msg'),go=document.getElementById('go');msg.textContent='';
+  if(form.website.value)return;
+  if(!okUrl(EP)){msg.textContent='Preview only. Nothing was sent. Registration opens when the organization connects this form.';return}
+  go.disabled=true;go.textContent='Sending...';
+  try{
+    const g=n=>form.elements[n].value;
+    const ps=[];for(const p of players.children){const q=n=>p.querySelector('[name='+n+']');const f=q('birth').files[0];
+      ps.push({first:q('first').value,last:q('last').value,dob:q('dob').value,ageGroup:q('ageGroup').value,school:q('school').value,jersey:q('jersey').value,shorts:q('shorts').value,sweatsuit:q('sweatsuit').value,medical:q('medical').value,allergies:q('allergies').value,birthName:f.name,birthPdf:await b64(f)})}
+    const ref='AU-'+Date.now().toString(36).toUpperCase();
+    const body={ref,submitted:new Date().toISOString(),token:SITE.links.registerToken||'',parent:{name:g('parent'),phone:g('phone'),email:g('email'),address:g('address'),city:g('city'),zip:g('zip'),emName:g('emName'),emPhone:g('emPhone')},signature:g('sig'),signedDate:g('signed'),agreed:true,total:ps.length*250,players:ps};
+    await fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+    form.hidden=true;document.getElementById('done').hidden=false;document.getElementById('ref').textContent=ref;
+    document.getElementById('owe').textContent='Amount due: $'+(ps.length*250).toFixed(2)+'. Zorts ID registration (about $15 per player) is separate. Keep this reference number.';
+    document.getElementById('payslot').append(link('Pay now',SITE.links.payment),link('Zorts registration',SITE.links.zorts,'btn alt'));scrollTo({top:0});
+  }catch(err){msg.textContent='That did not send. Check your connection and try again, or call a number below.';go.disabled=false;go.textContent='Submit registration'}
+});
+</script></body></html>
