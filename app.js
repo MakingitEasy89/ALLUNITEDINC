@@ -8,8 +8,8 @@ const ICONS = {
   more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
 };
 const NAV = [['home','Home','home'],['sports','Sports','sports'],['calendar','Calendar','cal'],['recruit','Recruit','star'],['more','More','more']];
-const DESK = [['home','Home'],['sports','Sports'],['calendar','Calendar'],['gallery','Gallery'],['forms','Forms and rules'],['recruit','Recruiting'],['more','More']];
-const MORE_GROUP = {support:1, updates:1, spotlight:1, gallery:1, forms:1, more:1};
+const DESK = [['home','Home'],['about','About'],['sports','Sports'],['calendar','Calendar'],['forms','Forms and rules'],['recruit','Recruiting'],['more','More']];
+const MORE_GROUP = {about:1, support:1, updates:1, spotlight:1, gallery:1, forms:1, more:1};
 
 /* ---------- pages ---------- */
 const ROUTES = '<path class="route" stroke="#ffc93c" d="M45 300V150L150 50"/><path class="route" stroke="#fff" d="M130 300V230H330"/><path class="route" stroke="#ff6a13" d="M300 300V170L215 70"/><path class="route" stroke="#ffc93c" d="M370 300V130L395 40"/>';
@@ -65,7 +65,7 @@ function pgHome(){
     h('section', {class: 'band dark slant'}, h('div', {class: 'wrap'}, h('h2', {}, 'About us'),
       h('div', {class: 'split', style: 'margin-top:18px'},
         h('div', {}, h('p', {class: 'pull'}, o.mission), h('div', {class: 'facts'}, h('span', {}, 'Flag football'), h('span', {}, '7-on-7'), h('span', {}, 'AAU basketball'))),
-        h('p', {}, o.about)))),
+        h('div', {}, h('p', {}, o.about), h('a', {class: 'btn', href: '#about'}, 'More about us'))))),
     h('section', {class: 'page'}, h('div', {class: 'wrap'}, h('h2', {}, 'Get in touch'),
       h('div', {class: 'cards'},
         h('div', {class: 'card'}, h('h3', {}, 'Call or text'), o.contacts.map(contactLine), o.orgEmail ? h('p', {}, h('a', {href: 'mailto:' + o.orgEmail}, o.orgEmail)) : null, h('p', {class: 'mute'}, o.city)),
@@ -143,6 +143,20 @@ function pgCalendar(){
   }
   draw();
   return h('section', {class: 'page'}, h('div', {class: 'wrap'}, h('h2', {}, 'Calendar'), h('p', {class: 'lede'}, 'Events marked Date TBD are placeholders until dates are confirmed.'), bar, body));
+}
+
+function pgAbout(){
+  const o = S.org, soc = Object.entries(o.social || {}).filter(([, u]) => okUrl(u));
+  return h('section', {class: 'page'}, h('div', {class: 'wrap'}, h('h2', {}, 'About ' + o.name), h('p', {class: 'pull'}, o.mission), h('p', {}, o.about),
+    h('div', {class: 'facts', style: 'margin:14px 0 22px'}, S.sports.map(s => h('span', {}, s.name))),
+    h('h3', {style: 'margin:22px 0 10px'}, 'What we do'),
+    h('div', {class: 'cards'}, S.sports.map(s => h('a', {class: 'card', href: '#sports-' + s.id, style: 'text-decoration:none;color:inherit'}, h('h3', {}, s.name), h('p', {class: 'mute'}, s.blurb)))),
+    h('h3', {style: 'margin:22px 0 10px'}, 'Who to talk to'),
+    h('div', {class: 'cards'},
+      h('div', {class: 'card'}, h('h3', {}, 'Our co-founders'), o.contacts.map(contactLine), o.orgEmail ? h('p', {}, h('a', {href: 'mailto:' + o.orgEmail}, o.orgEmail)) : null, h('p', {class: 'mute'}, o.city)),
+      h('div', {class: 'card'}, h('h3', {}, 'Follow us'), soc.length ? h('p', {}, soc.map(([n, u]) => h('a', {class: 'btn alt', href: u, target: '_blank', rel: 'noopener'}, n[0].toUpperCase() + n.slice(1)))) : h('p', {class: 'mute'}, 'Social links coming soon.'))),
+    h('div', {class: 'map'}, h('h3', {}, 'Explore Ville Platte'), h('p', {}, 'Fly over our hometown in 3D.'), link('Open 3D map', S.links.map3d, 'btn'), link('Google Earth', S.links.earth, 'btn line')),
+    h('p', {style: 'margin-top:20px'}, h('a', {class: 'btn', href: '#home'}, 'Back to home'), h('a', {class: 'btn alt', href: '#contact'}, 'Send us a message'))));
 }
 
 function pgSupport(){
@@ -233,14 +247,14 @@ function pgRecruit(){
 }
 
 function pgMore(){
-  const items = [...(S.support.enabled ? [['support','Support','Donate, sponsor a season or pay a player\'s fees']] : []), ['updates','Updates','News and announcements'],['spotlight','Player spotlight','Players we are proud of'],['gallery','Gallery','Photos and video'],['forms','Forms and rules','Registration, commitment and conduct'],['players.html','Player portal','For registered players and families'],['scouts.html','Scout quick list','Bookmark for recruiters']];
+  const items = [['about','About us','Who we are, our mission and our co-founders'], ...(S.support.enabled ? [['support','Support','Donate, sponsor a season or pay a player\'s fees']] : []), ['updates','Updates','News and announcements'],['spotlight','Player spotlight','Players we are proud of'],['gallery','Gallery','Photos and video'],['forms','Forms and rules','Registration, commitment and conduct'],['players.html','Player portal','For registered players and families'],['scouts.html','Scout quick list','Bookmark for recruiters']];
   return h('section', {class: 'page'}, h('div', {class: 'wrap'}, h('h2', {}, 'More'), h('div', {class: 'cards'}, items.map(([k, t, d]) => h('a', {class: 'card', href: k.includes('.') ? k : '#' + k, style: 'text-decoration:none;color:inherit'}, h('h3', {}, t), h('p', {class: 'mute'}, d))))));
 }
 
 /* ---------- routing ---------- */
 function route(){
   const raw = location.hash.slice(1) || 'home', [name, sub] = raw.split(/-(.+)/);
-  const pages = {support: pgSupport, home: pgHome, sports: () => pgSports(sub), calendar: pgCalendar, updates: pgUpdates, spotlight: pgSpotlight, gallery: pgGallery, forms: pgForms, recruit: pgRecruit, more: pgMore};
+  const pages = {about: pgAbout, support: pgSupport, home: pgHome, sports: () => pgSports(sub), calendar: pgCalendar, updates: pgUpdates, spotlight: pgSpotlight, gallery: pgGallery, forms: pgForms, recruit: pgRecruit, more: pgMore};
   const key = pages[name] ? name : 'home';
   view.replaceChildren(...[].concat(pages[key]()));
   const bnav = MORE_GROUP[key] ? 'more' : key;
