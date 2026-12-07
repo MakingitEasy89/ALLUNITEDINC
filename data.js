@@ -14,7 +14,9 @@ const SITE = {
     ein: "",                       // optional, e.g. "00-0000000", shown in footer for donors
     contacts: [
       { name: "Cody Ardoin", role: "Co-founder", phone: "337-356-1895", email: "" },
-      { name: "Kendall Ardoin", role: "Co-founder", phone: "337-831-4962", email: "" }
+      { name: "Kendall Ardoin", role: "Co-founder", phone: "337-831-4962", email: "" },
+      { name: "Trumaine Johnson", role: "Co-founder", phone: "337-831-4567", email: "" },
+      { name: "Cody Jones", role: "Co-founder", phone: "337-831-8457", email: "" }
     ],
     orgEmail: "",                 // PLACEHOLDER: general org email
     social: { facebook: "", instagram: "", youtube: "", tiktok: "", x: "" }
