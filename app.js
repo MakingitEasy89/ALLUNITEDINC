@@ -64,8 +64,8 @@ function pgHome(){
       finder())),
     h('section', {class: 'band dark slant'}, h('div', {class: 'wrap'}, h('h2', {}, 'About us'),
       h('div', {class: 'split', style: 'margin-top:18px'},
-        h('div', {}, h('p', {class: 'pull'}, o.mission), h('div', {class: 'facts'}, h('span', {}, 'Flag football'), h('span', {}, '7-on-7'), h('span', {}, 'AAU basketball'))),
-        h('div', {}, h('p', {}, o.about), h('a', {class: 'btn', href: '#about'}, 'More about us'))))),
+        h('div', {}, h('p', {class: 'pull'}, o.motto), h('div', {class: 'facts'}, h('span', {}, 'Flag football'), h('span', {}, '7-on-7'), h('span', {}, 'AAU basketball'))),
+        h('div', {}, h('p', {}, o.about), h('h3', {style: 'margin:18px 0 8px'}, 'Our mission'), h('p', {}, o.mission), h('p', {style: 'margin-top:16px'}, h('a', {class: 'btn', href: '#about'}, 'More about us')))))),
     h('section', {class: 'page'}, h('div', {class: 'wrap'}, h('h2', {}, 'Get in touch'),
       h('div', {class: 'cards'},
         h('div', {class: 'card'}, h('h3', {}, 'Call or text'), o.contacts.map(contactLine), o.orgEmail ? h('p', {}, h('a', {href: 'mailto:' + o.orgEmail}, o.orgEmail)) : null, h('p', {class: 'mute'}, o.city)),
@@ -147,7 +147,8 @@ function pgCalendar(){
 
 function pgAbout(){
   const o = S.org, soc = Object.entries(o.social || {}).filter(([, u]) => okUrl(u));
-  return h('section', {class: 'page'}, h('div', {class: 'wrap'}, h('h2', {}, 'About ' + o.name), h('p', {class: 'pull'}, o.mission), h('p', {}, o.about),
+  return h('section', {class: 'page'}, h('div', {class: 'wrap'}, h('h2', {}, 'About ' + o.name), h('p', {class: 'pull'}, o.motto), h('p', {}, o.about),
+    h('h3', {style: 'margin:22px 0 8px'}, 'Our mission'), h('p', {style: 'max-width:70ch'}, o.mission),
     h('div', {class: 'facts', style: 'margin:14px 0 22px'}, S.sports.map(s => h('span', {}, s.name))),
     h('h3', {style: 'margin:22px 0 10px'}, 'What we do'),
     h('div', {class: 'cards'}, S.sports.map(s => h('a', {class: 'card', href: '#sports-' + s.id, style: 'text-decoration:none;color:inherit'}, h('h3', {}, s.name), h('p', {class: 'mute'}, s.blurb)))),

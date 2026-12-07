@@ -8,7 +8,8 @@ const SITE = {
     name: "All United Inc.",
     tagline: "All kids. One team.",
     about: "All United Inc. is a 501(c)(3) community sports organization serving the youth of Evangeline Parish through flag football, 7-on-7 football and AAU basketball.",
-    mission: "Give young people a place to play, learn and grow together.",
+    motto: "Give young people a place to play, learn and grow together.",
+    mission: "The mission of All United Inc. is to empower, educate, and inspire youth throughout Evangeline Parish by providing opportunities in athletics, education, mentorship, and leadership development. We are committed to creating a safe, positive, and inclusive environment where every child, regardless of their background or financial circumstances, has the opportunity to succeed. Through teamwork, discipline, accountability, and community involvement, we strive to develop confident young individuals who excel both on and off the playing field and become productive leaders in their communities.",
     city: "Ville Platte, Louisiana",
     ein: "",                       // optional, e.g. "00-0000000", shown in footer for donors
     contacts: [
