@@ -72,6 +72,9 @@ function pgHome(){
         h('div', {class: 'card'}, h('h3', {}, 'Follow us'), soc.length ? h('p', {}, soc.map(([n, u]) => h('a', {class: 'btn alt', href: u, target: '_blank', rel: 'noopener'}, n[0].toUpperCase() + n.slice(1)))) : h('p', {class: 'mute'}, 'Social links coming soon.')),
         h('div', {class: 'card'}, h('h3', {}, 'Back the team'), h('p', {}, 'Gifts and sponsorships pay for uniforms, entry fees and travel.'), S.support.enabled ? h('a', {class: 'btn', href: '#support'}, 'Give or sponsor') : link('Donate', S.links.donate), h('a', {class: 'btn alt', href: '#contact'}, 'Ask a question'))),
       h('div', {class: 'map'}, h('h3', {}, 'Explore Ville Platte'), h('p', {}, 'Fly over our hometown in 3D.'), link('Open 3D map', S.links.map3d, 'btn'), link('Google Earth', S.links.earth, 'btn line')))),
+    h('section', {class: 'page', style: 'padding-top:0'}, h('div', {class: 'wrap'}, h('h2', {}, 'From the field'),
+      h('div', {class: 'gal', style: 'margin-top:16px'}, S.gallery.filter(g => g.type === 'photo' && g.src.startsWith('images/')).slice(0, 4).map(g => h('a', {href: '#gallery'}, h('img', {src: g.src, alt: g.caption, loading: 'lazy'})))),
+      h('p', {style: 'margin-top:14px'}, h('a', {href: '#gallery'}, 'See all photos')))),
     h('section', {class: 'page', style: 'padding-top:0'}, h('div', {class: 'wrap'}, h('h2', {}, 'Coming up'), h('div', {style: 'margin-top:16px'}, up.map(evCard)), h('a', {href: '#calendar'}, 'See the full calendar'))),
     h('section', {class: 'page', style: 'padding-top:0'}, h('div', {class: 'wrap'}, h('h2', {}, 'Latest news'), h('div', {style: 'margin-top:16px'}, S.updates.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2).map(updCard)), h('a', {href: '#updates'}, 'All updates'))),
     h('section', {class: 'page', id: 'contact', style: 'padding-top:0'}, h('div', {class: 'wrap'}, h('h2', {}, 'Send a message'), h('p', {class: 'lede'}, 'Questions about registration, sponsoring or volunteering? Write to us.'), contactForm()))
@@ -254,6 +257,7 @@ function pgMore(){
 
 /* ---------- routing ---------- */
 function route(){
+  document.querySelectorAll('dialog.lb').forEach(d => d.close());
   const raw = location.hash.slice(1) || 'home', [name, sub] = raw.split(/-(.+)/);
   const pages = {about: pgAbout, support: pgSupport, home: pgHome, sports: () => pgSports(sub), calendar: pgCalendar, updates: pgUpdates, spotlight: pgSpotlight, gallery: pgGallery, forms: pgForms, recruit: pgRecruit, more: pgMore};
   const key = pages[name] ? name : 'home';

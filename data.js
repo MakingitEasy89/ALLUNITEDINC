@@ -114,6 +114,13 @@ const SITE = {
 
   /* Gallery. type: photo or video. src: file in the site folder, or an https link to a video. */
   gallery: [
+    { type: "photo", src: "images/flag-touchdown-reach.jpg", caption: "Flag football: reaching for the goal line" },
+    { type: "photo", src: "images/flag-tackle.jpg", caption: "Flag football: a flag pull in stride" },
+    { type: "photo", src: "images/flag-face-off.jpg", caption: "Flag football: face to face in the open field" },
+    { type: "photo", src: "images/flag-huddle.jpg", caption: "Flag football: huddle between plays" },
+    { type: "photo", src: "images/coach-talk-huddle.jpg", caption: "Coaches talking with the team" },
+    { type: "photo", src: "images/coach-and-player.jpg", caption: "A coach working one on one" },
+    { type: "photo", src: "images/7v7-team-stadium.jpg", caption: "7v7 team and coaches at the stadium" },
     { type: "photo", src: "flyer.jpg", caption: "7v7 tryouts flyer" }
   ],
 
