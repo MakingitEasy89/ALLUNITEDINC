@@ -44,7 +44,7 @@ const SITE = {
     intro: "Every gift helps cover uniforms, entry fees and travel.",
     goal: 5000, raised: 0, showProgress: true,
     // CASH APP (temporary payment method). Replace cashapp-qr.png with the real QR image and set tag to the real $cashtag.
-    cashapp: { enabled: false, tag: "", qr: "cashapp-qr.png" },
+    cashapp: { enabled: true, tag: "", qr: "cashapp-qr.png" },
     options: [
       { id: "general", title: "Give any amount", amount: "Any", desc: "Goes where the team needs it most.", link: "", enabled: true, kind: "donation" },
       { id: "full", title: "Sponsor a full season", amount: "$250", desc: "Covers one player's uniforms, bag and sweatsuit. We match it to a player who needs help.", link: "", enabled: true, kind: "donation" },
