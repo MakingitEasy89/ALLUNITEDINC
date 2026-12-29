@@ -98,7 +98,7 @@ const SITE = {
     { date: "2027-03-06", dateEnd: "2027-03-07", time: "Mar 6-7", title: "NG7 Clash for the Cash", where: "Thibodaux, LA", category: "games", tentative: true },
     { date: "2027-03-20", dateEnd: "2027-03-21", time: "Mar 20-21", title: "Southern Elite", where: "Shreveport, LA", category: "games", tentative: true },
     { date: "2027-04-03", dateEnd: "2027-04-04", time: "Apr 3-4", title: "NG7 State (only if we qualify)", where: "Location to be announced", category: "games", tentative: true, note: "If we qualify for State, we skip the April 10-11 event." },
-    { date: "2027-04-10", dateEnd: "2027-04-11", time: "Apr 10-11", title: "FSG/Premier Events NIT (if no State)", where: "Houston, TX or Panama City, FL", category: "games", tentative: true, note: "Location to be confirmed." },
+    { date: "2027-04-17", dateEnd: "2027-04-18", time: "Apr 17-18", title: "FSG/Premier Events NIT (if no State)", where: "Houston, TX or Panama City, FL", category: "games", tentative: true, note: "Location to be confirmed." },
     { date: "2027-04-17", time: "10:00 AM", title: "PLACEHOLDER food drive", where: "TBD", category: "community", placeholder: true },
     { date: "2027-05-15", time: "", title: "PLACEHOLDER season banquet", where: "TBD", category: "meeting", placeholder: true }
   ],
