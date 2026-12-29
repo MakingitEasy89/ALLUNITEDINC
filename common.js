@@ -24,7 +24,7 @@ function longDate(iso){ return parts(iso).date.toLocaleDateString('en-US', {week
 function todayIso(){ const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
 function gcal(ev){
   const p = parts(ev.date), s = ev.date.replace(/-/g, '');
-  const nx = new Date(p.y, p.m - 1, p.d + 1), e = nx.getFullYear() + String(nx.getMonth() + 1).padStart(2, '0') + String(nx.getDate()).padStart(2, '0');
+  const q = ev.dateEnd ? parts(ev.dateEnd) : p, nx = new Date(q.y, q.m - 1, q.d + 1), e = nx.getFullYear() + String(nx.getMonth() + 1).padStart(2, '0') + String(nx.getDate()).padStart(2, '0');
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.title) + '&dates=' + s + '/' + e +
     '&location=' + encodeURIComponent(ev.where || '') + '&details=' + encodeURIComponent(ev.note || '');
 }
@@ -34,7 +34,7 @@ function evCard(e){
   const p = parts(e.date);
   return h('div', {class: 'ev ' + e.category},
     h('div', {class: 'd'}, MONTHS[p.m - 1], h('b', {}, p.d)),
-    h('div', {}, h('strong', {}, e.title), ' ', e.placeholder ? h('span', {class: 'tag'}, 'Date TBD') : null,
+    h('div', {}, h('strong', {}, e.title), ' ', e.placeholder ? h('span', {class: 'tag'}, 'Date TBD') : e.tentative ? h('span', {class: 'tag'}, 'Tentative') : null,
       h('p', {class: 'mute'}, [e.time, e.where].filter(Boolean).join(' · ')), e.note ? h('p', {}, e.note) : null,
       h('a', {href: gcal(e), target: '_blank', rel: 'noopener'}, 'Add to Google Calendar')));
 }

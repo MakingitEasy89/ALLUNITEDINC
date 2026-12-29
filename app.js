@@ -145,7 +145,7 @@ function pgCalendar(){
       h('div', {style: 'margin-top:14px', role: 'status'}, pick ? (shown.length ? shown.map(evCard) : h('p', {class: 'mute'}, 'No events that day.')) : h('p', {class: 'mute'}, 'Tap a day to see events.')));
   }
   draw();
-  return h('section', {class: 'page'}, h('div', {class: 'wrap'}, h('h2', {}, 'Calendar'), h('p', {class: 'lede'}, 'Events marked Date TBD are placeholders until dates are confirmed.'), bar, body));
+  return h('section', {class: 'page'}, h('div', {class: 'wrap'}, h('h2', {}, 'Calendar'), h('p', {class: 'lede'}, 'Events marked Date TBD are placeholders. Tentative tournaments may change.'), bar, body));
 }
 
 function pgAbout(){
